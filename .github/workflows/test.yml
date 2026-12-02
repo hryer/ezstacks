@@ -1,0 +1,11 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh plugins/ezstacks/tests/inject.test.sh
+      - run: sh plugins/ezstacks/tests/rules.test.sh
+      - run: python3 plugins/ezstacks/skills/ez-secure/check.py selftest
+      - run: python3 -c "import json; [json.load(open(f)) for f in ('.claude-plugin/marketplace.json', 'plugins/ezstacks/.claude-plugin/plugin.json', 'plugins/ezstacks/hooks/hooks.json')]"

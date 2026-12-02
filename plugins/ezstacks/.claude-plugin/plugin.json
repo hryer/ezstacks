@@ -1,0 +1,10 @@
+{
+  "name": "ezstacks",
+  "version": "1.1.0",
+  "description": "One coding discipline for Claude Code: understand fully, build the least code that works, prove it on the real artifact. Inspired by poteto's pstack, DietrichGebert's ponytail and Cloudflare's security-audit.",
+  "homepage": "https://github.com/hryer/ezstacks",
+  "repository": "https://github.com/hryer/ezstacks",
+  "author": { "name": "hryer" },
+  "license": "MIT",
+  "keywords": ["workflow", "yagni", "verification", "code-review", "security-audit", "minimal"]
+}
