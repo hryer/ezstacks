@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>REPORT TITLE</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root { --ink: #16191f; --muted: #5b6472; --line: #d9dee6; --soft: #f4f6f9; --accent: #3b5bdb; }
+  * { box-sizing: border-box; }
+  html { font: 11pt/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; }
+  h1 { font-size: 26pt; line-height: 1.1; margin: 0 0 6mm; letter-spacing: -.01em; }
+  h2 { font-size: 15pt; line-height: 1.2; margin: 0 0 4mm; padding-top: 3mm; border-top: 2.5pt solid var(--ink); }
+  p { margin: 0 0 3mm; max-width: 150mm; }
+  .cover { padding-bottom: 6mm; margin-bottom: 8mm; border-bottom: 1pt solid var(--line); }
+  .cover .answer { font-size: 14pt; line-height: 1.35; max-width: 160mm; }
+  .cover .meta { color: var(--muted); font-size: 9.5pt; margin: 0; }
+  .short { background: var(--soft); border-left: 3pt solid var(--accent); padding: 4mm 5mm; margin-bottom: 8mm; break-inside: avoid; }
+  .short h2 { border: 0; padding: 0; font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 2mm; }
+  ul, ol { margin: 0; padding-left: 5mm; }
+  li { margin-bottom: 1.5mm; }
+  section { margin-bottom: 9mm; break-inside: avoid; }
+  .diagram, pre.mermaid { margin: 0 0 3mm; text-align: center; break-inside: avoid; }
+  .diagram svg { max-width: 100%; max-height: 190mm; height: auto; }
+  pre.mermaid { visibility: hidden; }
+  pre.tree { font: 9.5pt/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 4mm 5mm; margin: 0 0 3mm; white-space: pre; break-inside: avoid; }
+  .nums { display: flex; gap: 6mm; margin: 0 0 3mm; break-inside: avoid; }
+  .nums div { flex: 1; border-top: 2pt solid var(--accent); padding-top: 2mm; }
+  .nums b { display: block; font-size: 20pt; line-height: 1.1; }
+  .nums span { color: var(--muted); font-size: 9.5pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 2mm 3mm 2mm 0; border-bottom: 1pt solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 9pt; }
+  .note { color: var(--muted); font-size: 9.5pt; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- COVER: the title, then the whole answer in one sentence a newcomer understands. -->
+<div class="cover">
+  <h1>REPORT TITLE</h1>
+  <p class="answer">THE ANSWER IN ONE SENTENCE.</p>
+  <p class="meta">PROJECT · DATE · based on COMMIT OR SOURCE</p>
+</div>
+
+<!-- THE SHORT VERSION: at most three bullets. A reader who stops here still has the result. -->
+<div class="short">
+  <h2>The short version</h2>
+  <ul>
+    <li>POINT ONE.</li>
+    <li>POINT TWO.</li>
+    <li>POINT THREE.</li>
+  </ul>
+</div>
+
+<!-- ONE SECTION = one point = one picture. The heading states the point as a sentence. At most three short sentences under the picture. -->
+<section>
+  <h2>A flowchart shows steps and decisions</h2>
+  <pre class="mermaid">
+flowchart LR
+  A[Request arrives] --> B{Signed in?}
+  B -- yes --> C[Load the page]
+  B -- no --> D[Show sign-in]
+  </pre>
+  <p>ONE TO THREE SHORT SENTENCES: what to notice in the picture.</p>
+</section>
+
+<section>
+  <h2>A sequence diagram shows who talks to whom, in order</h2>
+  <pre class="mermaid">
+sequenceDiagram
+  participant U as User
+  participant A as App
+  participant D as Database
+  U->>A: Save
+  A->>D: Write row
+  D-->>A: Done
+  A-->>U: Saved
+  </pre>
+  <p>WHAT TO NOTICE.</p>
+</section>
+
+<section>
+  <h2>A tree shows what contains what</h2>
+  <pre class="tree">
+project/
+├─ app/        the screens
+├─ lib/        shared helpers
+└─ tests/      checks
+  </pre>
+  <p>WHAT TO NOTICE.</p>
+</section>
+
+<section>
+  <h2>Big numbers show measured results</h2>
+  <div class="nums">
+    <div><b>42</b><span>what was counted</span></div>
+    <div><b>3.1 s</b><span>what was timed, and how many runs</span></div>
+  </div>
+  <p class="note">Where each number came from.</p>
+</section>
+
+<!-- WHAT TO DO NEXT: numbered, each one an action. Leave the section out if there is nothing to do. -->
+<section>
+  <h2>What to do next</h2>
+  <ol>
+    <li>ACTION ONE.</li>
+    <li>ACTION TWO.</li>
+  </ol>
+</section>
+
+<!-- WORDS USED: every technical word the report could not avoid, explained in plain words. -->
+<section>
+  <h2>Words used</h2>
+  <table>
+    <tr><th>Word</th><th>Meaning</th></tr>
+    <tr><td>TERM</td><td>PLAIN MEANING.</td></tr>
+  </table>
+</section>
+
+<!-- KEEP THESE TWO SCRIPTS. They draw the diagrams and tell render.sh whether every one of them worked. -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+(async () => {
+  const root = document.documentElement;
+  const blocks = [...document.querySelectorAll("pre.mermaid")];
+  if (blocks.length && !window.mermaid) {
+    root.setAttribute("data-report-error", "the diagram library did not load (it needs network access to cdn.jsdelivr.net)");
+  } else if (blocks.length) {
+    mermaid.initialize({ startOnLoad: false, theme: "neutral", securityLevel: "strict", fontFamily: "-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" });
+    for (const [i, block] of blocks.entries()) {
+      try {
+        const { svg } = await mermaid.render("diagram" + i, block.textContent.trim());
+        const box = document.createElement("div");
+        box.className = "diagram";
+        box.innerHTML = svg;
+        block.replaceWith(box);
+      } catch (e) {
+        document.getElementById("diagram" + i)?.remove();
+        document.getElementById("ddiagram" + i)?.remove();
+        block.setAttribute("data-report-error", "diagram " + (i + 1) + ": " + String(e.message || e).split("\n").slice(0, 3).join(" / ").replace(/"/g, "'"));
+      }
+    }
+  }
+  root.setAttribute("data-report-ready", "1");
+})();
+</script>
+</body>
+</html>
