@@ -1,10 +1,10 @@
 ---
 name: ez-rules
-description: The 24 ezstacks rules in full, each with what to do and a test that tells you whether you followed it. Load it when a rule from the session rules applies and its one-line version is not enough (designing, debugging, refactoring, measuring, writing tests, working in parallel), when reviewing a change against the rules, or when the user asks what the rules are or why you made a choice. Use for /ez-rules.
+description: The 25 ezstacks rules in full, each with what to do and a test that tells you whether you followed it. Load it when a rule from the session rules applies and its one-line version is not enough (designing, debugging, refactoring, measuring, writing tests, working in parallel), when reviewing a change against the rules, or when the user asks what the rules are or why you made a choice. Use for /ez-rules.
 argument-hint: "[rule number or topic]"
 ---
 
-# The 24 rules
+# The 25 rules
 
 If the user gave a number or topic, show only the matching rules. Otherwise use this as the reference while you work: find the rules the task touches, and apply their tests.
 
@@ -209,3 +209,22 @@ Stop and ask only before something irreversible: a force-push, deleting data, se
 A full context window makes reasoning worse. Send wide reads, long logs and big searches to subagents, and keep their summaries, not their raw output. Don't re-read files you already have.
 
 **Test:** is the bulky output going to be needed again verbatim? If not, it shouldn't be in the main thread.
+
+### 25. Conventional commits
+Every commit message and every PR title must follow Conventional Commits. This one is not optional.
+
+```
+type(scope): summary
+
+body: why the change was needed, when the summary is not enough
+
+BREAKING CHANGE: what breaks and what to do instead
+```
+
+- `type` is one of: `feat` (new behavior), `fix` (bug fix), `docs`, `refactor` (same behavior, new structure), `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- `scope` is optional: the module or area, in lowercase, e.g. `fix(export): ...`.
+- `summary` is imperative, lowercase, under 72 characters, with no full stop: "add retry to webhook sender", not "Added retries."
+- A breaking change puts `!` after the type or scope (`feat(api)!: ...`) and adds a `BREAKING CHANGE:` footer.
+- One logical change per commit. If the summary needs "and", split the commit.
+
+**Test:** could a changelog be built from `git log --oneline` alone, with every line starting with a valid type?

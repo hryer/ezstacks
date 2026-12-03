@@ -19,7 +19,7 @@ Pull six things out of the request. Write them at the top of your first reply in
 | Proof | The evidence the user wants to see | Default: command and output |
 | Known facts | Logs, ids, repro steps, suspects | None |
 | Constraints | "repro first", "no behavior change", "no new deps" | None |
-| Rules in play | The 2-5 of the 24 rules this task leans on, by number | Pick them yourself |
+| Rules in play | The 2-5 of the 25 rules this task leans on, by number | Pick them yourself |
 
 Treat the user's theory of the cause as a fact to check, not a plan to follow.
 

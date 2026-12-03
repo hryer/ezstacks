@@ -17,7 +17,7 @@ These rules apply to every task without being asked. They stop two failures: wri
 4. **Prove.** Run it on the real artifact: execute the command, call the endpoint, read the value. "It compiles" and "should work" are not proof. Risky logic (a branch, loop, parser, money, auth) leaves one small check behind that fails if it breaks.
 5. **Report.** Result first, then the evidence (command and output), then at most three lines: what you skipped and when to add it. A change that only "might help" is reverted, not shipped.
 
-## The 24 rules
+## The 25 rules
 
 One line each. `ezstacks:ez-rules` has the full version: load it when a rule applies and its line is not enough.
 
@@ -54,6 +54,7 @@ One line each. `ezstacks:ez-rules` has the full version: load it when a rule app
 **Work**
 23. Don't block: decide reversible things and keep going. Ask only before irreversible ones.
 24. Guard context: send bulk reading to subagents and keep the summaries.
+25. Conventional commits: every commit message and PR title must be `type(scope): summary`, with type one of feat, fix, docs, refactor, perf, test, build, ci, chore, revert. A breaking change adds `!`.
 
 When rules pull apart: the depth rules decide what to build, and the ladder decides how little code builds it.
 
@@ -65,6 +66,7 @@ Input validation at trust boundaries, error handling that prevents data loss, se
 
 - `ezstacks:ez-run`: the rigorous runner. Use it for a task that touches several files, involves a design choice, or is a bug whose cause is unknown.
 - `ezstacks:ez-secure`: security questions, a focused security review, or a full audit when the user explicitly asks for one.
+- `ezstacks:reports`: a PDF report that explains with diagrams and little text.
 - `ezstacks:ez-rules`, `ezstacks:ez-shape`, `ezstacks:ez-verify`, `ezstacks:ez-attack`, `ezstacks:ez-scan`, `ezstacks:ez-ledger`.
 - Only the user can run `/ezstacks:ez-strict` (set the level) and `/ezstacks:ez-card` (reference card). Point them to these; don't try to invoke them.
 

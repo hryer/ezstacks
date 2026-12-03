@@ -1,6 +1,6 @@
 ---
 name: ez-attack
-description: Review a diff through three lenses at once. Break looks for bugs, broken callers, edge cases, security and data loss, and every finding needs a concrete failing case. Cut looks for over-engineering, and every finding needs its replacement. Rules checks the diff against the 24 ezstacks rules. Independent breaker agents attack the change, and only findings that survive stay. Use for /ez-attack, "review this", "is this over-engineered", "what can we delete", or before merging.
+description: Review a diff through three lenses at once. Break looks for bugs, broken callers, edge cases, security and data loss, and every finding needs a concrete failing case. Cut looks for over-engineering, and every finding needs its replacement. Rules checks the diff against the 25 ezstacks rules. Independent breaker agents attack the change, and only findings that survive stay. Use for /ez-attack, "review this", "is this over-engineered", "what can we delete", or before merging.
 argument-hint: "[path | commit range | PR number]"
 ---
 
@@ -23,7 +23,7 @@ Categories: wrong result, broken caller, unhandled edge (empty, null, huge, unic
 **Cut.** Do this yourself while the breakers run. Each finding names what to delete and what replaces it.
 Categories: reinvented stdlib, an avoidable new dependency, a hand-built version of a native feature, an abstraction with one user, dead flexibility (unused options, params, branches), a wrapper that only forwards, a comment explaining what the code already says.
 
-**Rules.** Also yourself: check the diff against the 24 rules (`ezstacks:ez-rules`). Report a broken rule only when you can point at the line that breaks it and apply that rule's test. The usual ones in a diff: a second copy of something the repo already has (4), a symptom guard (1), an old API left beside its replacement (15), a test pinned to internals (20), a step that isn't safe to run twice (13).
+**Rules.** Also yourself: check the diff against the 25 rules (`ezstacks:ez-rules`). Report a broken rule only when you can point at the line that breaks it and apply that rule's test. The usual ones in a diff: a second copy of something the repo already has (4), a symptom guard (1), an old API left beside its replacement (15), a test pinned to internals (20), a step that isn't safe to run twice (13), a commit message that isn't `type(scope): summary` (25).
 
 ## 3. Verify
 
