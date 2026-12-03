@@ -22,19 +22,19 @@ Restart Claude Code. A new session shows "Loading ezstacks", and the rules are i
 
 Keep standalone `ponytail` / `pstack` plugins disabled; ezstacks replaces both.
 
-Needs `sh` (hooks) and `python3` (the ez-secure validator).
+Needs `sh` (hooks) and `python3` (the ez-secure validator). `reports` also needs Chrome, Chromium, Edge or Brave, and network access for the diagram library.
 
 ## What it does
 
-You don't have to invoke anything. Every session and every subagent gets the loop, the ladder and the 24 rules automatically:
+You don't have to invoke anything. Every session and every subagent gets the loop, the ladder and the 25 rules automatically:
 
 **Understand → Shape (the ladder) → Build → Prove → Report**
 
 The ladder, stop at the first rung that holds: need it? → already in the repo (search, then reuse)? → stdlib? → native? → installed dependency? → write a small function → new package (last resort; crypto, auth and parsers of untrusted input always use a vetted library).
 
-### The 24 rules
+### The 25 rules
 
-Inspired by pstack's principles, numbered 1 to 24. One line each is always loaded; `/ezstacks:ez-rules` has the full text with a test per rule.
+Rules 1 to 24 are inspired by pstack's principles. Rule 25, Conventional Commits, is a must for every commit message and PR title. One line each is always loaded; `/ezstacks:ez-rules` has the full text with a test per rule.
 
 | | Rules |
 |---|---|
@@ -42,7 +42,7 @@ Inspired by pstack's principles, numbered 1 to 24. One line each is always loade
 | **Shape** | 4 laziness (the ladder) · 5 subtract first · 6 data shape first · 7 model the domain · 8 types · 9 boundaries · 10 reader load · 11 experience first · 12 compare designs |
 | **Build** | 13 idempotent · 14 separate, then lock · 15 migrate and delete · 16 end state · 17 verifiable steps · 18 build the lever |
 | **Prove** | 19 prove it · 20 test behavior · 21 explain the number · 22 encode lessons |
-| **Work** | 23 don't block · 24 guard context |
+| **Work** | 23 don't block · 24 guard context · 25 conventional commits |
 
 ### Skills
 
@@ -51,13 +51,14 @@ Three are worth remembering: `ez-run` for a big or unclear task, `ez-attack` bef
 | Skill | Use |
 |---|---|
 | `/ezstacks:ez-run <goal>. done means <check>.` | Rigorous runner with 5 playbooks: investigate, bug, feature, refactor, perf; names the rules in play and answers their tests |
-| `/ezstacks:ez-rules [number \| topic]` | The 24 rules in full, each with its test |
+| `/ezstacks:ez-rules [number \| topic]` | The 25 rules in full, each with its test |
 | `/ezstacks:ez-shape` | Call sites, then types, then placement, before logic |
 | `/ezstacks:ez-verify` | Verify on the real surface; leave one check for risky logic |
-| `/ezstacks:ez-attack [target]` | Break lens (proven failures, via `ez-breaker` agents) + Rules lens (the 24) + Cut lens (what to delete) |
+| `/ezstacks:ez-attack [target]` | Break lens (proven failures, via `ez-breaker` agents) + Rules lens (the 25) + Cut lens (what to delete) |
 | `/ezstacks:ez-scan [path]` | Whole repo, top 10 ranked, "fix this first" |
 | `/ezstacks:ez-ledger` | Ledger of `shortcut:` comments |
 | `/ezstacks:ez-secure [area \| full audit]` | Security guidance, or the 6-phase audit with disprovers; writes to `~/.ezstacks/security/<repo>/run-N/` |
+| `/ezstacks:reports <what> [for <reader>]` | A PDF report that explains with flowcharts, sequence diagrams and trees, in plain words with little text. Writes to `reports/` |
 | `/ezstacks:ez-strict lite\|full\|ultra\|off` | Strictness of the ladder (saved to `~/.claude/ezstacks/level`) |
 | `/ezstacks:ez-card` | Reference card |
 
@@ -67,11 +68,12 @@ Three are worth remembering: `ez-run` for a big or unclear task, `ez-attack` bef
 plugins/ezstacks/
   hooks/hooks.json       SessionStart + SubagentStart → inject.sh
   hooks/inject.sh        prints rules.md at the saved level
-  hooks/rules.md         the loop, the ladder, the 24 rules (one line each), the never-cut list
-  skills/ez-*/           ez-rules (the 24 in full), ez-run (+ playbooks.md), ez-shape, ez-verify, ez-attack, ez-scan, ez-ledger, ez-strict, ez-card, ez-secure
+  hooks/rules.md         the loop, the ladder, the 25 rules (one line each), the never-cut list
+  skills/ez-*/           ez-rules (the 25 in full), ez-run (+ playbooks.md), ez-shape, ez-verify, ez-attack, ez-scan, ez-ledger, ez-strict, ez-card, ez-secure
+  skills/reports/        SKILL.md, template.html, render.sh (HTML → PDF, fails on a broken diagram)
   agents/ez-breaker.md   fresh-context adversarial reviewer (ez-attack)
   agents/ez-verifier.md  fresh-context finding disprover (ez-secure)
-  tests/*.test.sh        inject.test.sh (hook levels), rules.test.sh (the two rule lists agree)
+  tests/*.test.sh        inject.test.sh (hook levels), rules.test.sh (the two rule lists agree), report.test.sh (PDF renders)
   skills/ez-secure/check.py selftest   validator for ledger + findings
 ```
 
@@ -80,11 +82,12 @@ plugins/ezstacks/
 ```sh
 sh plugins/ezstacks/tests/inject.test.sh               # hook levels and subagent JSON
 sh plugins/ezstacks/tests/rules.test.sh                # the two rule lists agree
+sh plugins/ezstacks/tests/report.test.sh               # the report template renders to PDF
 python3 plugins/ezstacks/skills/ez-secure/check.py selftest
 claude plugin validate plugins/ezstacks
 ```
 
-CI runs the first three on every push.
+CI runs the tests on every push.
 
 ## Credits
 
