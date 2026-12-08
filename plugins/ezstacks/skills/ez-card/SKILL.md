@@ -37,6 +37,7 @@ RULES   Understand   1 root cause   2 test the premise   3 redesign, don't bolt 
 /ezstacks:ez-scan [path]                      whole repo, top 10, "fix this first"
 /ezstacks:ez-ledger                           ledger of `shortcut:` comments
 /ezstacks:ez-secure [area | full audit]       security: guidance, or the 6-phase audit
+/ezstacks:ez-eval <agent | prompt> [k=5]     LLM/agent eval: k trials, graded outcome, pass^k + CI
 /ezstacks:reports <what> [for <reader>]       PDF report: diagrams first, plain words, little text
 /ezstacks:ez-strict lite|full|ultra|off       strictness of the ladder
 ```

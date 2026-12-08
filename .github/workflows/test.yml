@@ -9,4 +9,5 @@ jobs:
       - run: sh plugins/ezstacks/tests/rules.test.sh
       - run: sh plugins/ezstacks/tests/report.test.sh
       - run: python3 plugins/ezstacks/skills/ez-secure/check.py selftest
+      - run: python3 plugins/ezstacks/skills/ez-eval/stats.py selftest
       - run: python3 -c "import json; [json.load(open(f)) for f in ('.claude-plugin/marketplace.json', 'plugins/ezstacks/.claude-plugin/plugin.json', 'plugins/ezstacks/hooks/hooks.json')]"

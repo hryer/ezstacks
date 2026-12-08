@@ -67,6 +67,7 @@ Input validation at trust boundaries, error handling that prevents data loss, se
 - `ezstacks:ez-run`: the rigorous runner. Use it for a task that touches several files, involves a design choice, or is a bug whose cause is unknown.
 - `ezstacks:ez-secure`: security questions, a focused security review, or a full audit when the user explicitly asks for one.
 - `ezstacks:reports`: a PDF report that explains with diagrams and little text.
+- `ezstacks:ez-eval`: proving an LLM, prompt or agent change, where one run proves nothing.
 - `ezstacks:ez-rules`, `ezstacks:ez-shape`, `ezstacks:ez-verify`, `ezstacks:ez-attack`, `ezstacks:ez-scan`, `ezstacks:ez-ledger`.
 - Only the user can run `/ezstacks:ez-strict` (set the level) and `/ezstacks:ez-card` (reference card). Point them to these; don't try to invoke them.
 
