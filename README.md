@@ -30,6 +30,15 @@ You don't have to invoke anything. Every session and every subagent gets the loo
 
 **Understand → Shape (the ladder) → Build → Prove → Report**
 
+```mermaid
+flowchart LR
+  U[Understand] --> S[Shape<br/>climb the ladder] --> B[Build<br/>smallest diff] --> P{Prove}
+  P -->|code| V[ez-verify<br/>run it for real]
+  P -->|LLM / agent| E[ez-eval<br/>k trials, pass^k]
+  V --> R[Report]
+  E --> R
+```
+
 The ladder, stop at the first rung that holds: need it? → already in the repo (search, then reuse)? → stdlib? → native? → installed dependency? → write a small function → new package (last resort; crypto, auth and parsers of untrusted input always use a vetted library).
 
 ### The 25 rules
@@ -58,9 +67,36 @@ Three are worth remembering: `ez-run` for a big or unclear task, `ez-attack` bef
 | `/ezstacks:ez-scan [path]` | Whole repo, top 10 ranked, "fix this first" |
 | `/ezstacks:ez-ledger` | Ledger of `shortcut:` comments |
 | `/ezstacks:ez-secure [area \| full audit]` | Security guidance, or the 6-phase audit with disprovers; writes to `~/.ezstacks/security/<repo>/run-N/` |
+| `/ezstacks:ez-eval <agent \| prompt> [k=5]` | Eval for non-deterministic work: two-sided task set, k trials each, outcome graded by code first (LLM judge only once calibrated), pass^k with a confidence interval |
 | `/ezstacks:reports <what> [for <reader>]` | A PDF report that explains with flowcharts, sequence diagrams and trees, in plain words with little text. Writes to `reports/` |
 | `/ezstacks:ez-strict lite\|full\|ultra\|off` | Strictness of the ladder (saved to `~/.claude/ezstacks/level`) |
 | `/ezstacks:ez-card` | Reference card |
+
+### How ez-eval works
+
+Code is proven by running it once. A model is not: the next run can differ. `ez-eval` runs each task k times and grades what actually happened.
+
+```mermaid
+flowchart LR
+  T[Task set<br/>should act + should not] --> K[k trials each<br/>clean env per trial]
+  K --> G{Grade the outcome}
+  G -->|readable state| C[Code check]
+  G -->|prose / judgment| J[LLM judge<br/>calibrated vs human]
+  C --> N[stats.py<br/>pass rate + CI, pass^k]
+  J --> N
+  N --> X[Read transcripts<br/>do failures look fair?]
+  X -.->|new failure becomes a task| T
+```
+
+Which number to trust:
+
+```mermaid
+flowchart TD
+  Q{Who depends on the result?}
+  Q -->|a human picks the best try| A[pass@k<br/>at least one of k passes]
+  Q -->|a user or a ledger, every time| H[pass^k<br/>all k pass]
+  H --> Z[75% per trial: pass^3 is about 42%]
+```
 
 ## Layout
 
@@ -69,12 +105,13 @@ plugins/ezstacks/
   hooks/hooks.json       SessionStart + SubagentStart → inject.sh
   hooks/inject.sh        prints rules.md at the saved level
   hooks/rules.md         the loop, the ladder, the 25 rules (one line each), the never-cut list
-  skills/ez-*/           ez-rules (the 25 in full), ez-run (+ playbooks.md), ez-shape, ez-verify, ez-attack, ez-scan, ez-ledger, ez-strict, ez-card, ez-secure
+  skills/ez-*/           ez-rules (the 25 in full), ez-run (+ playbooks.md), ez-shape, ez-verify, ez-attack, ez-scan, ez-ledger, ez-strict, ez-card, ez-secure, ez-eval (+ stats.py)
   skills/reports/        SKILL.md, template.html, render.sh (HTML → PDF, fails on a broken diagram)
   agents/ez-breaker.md   fresh-context adversarial reviewer (ez-attack)
   agents/ez-verifier.md  fresh-context finding disprover (ez-secure)
   tests/*.test.sh        inject.test.sh (hook levels), rules.test.sh (the two rule lists agree), report.test.sh (PDF renders)
   skills/ez-secure/check.py selftest   validator for ledger + findings
+  skills/ez-eval/stats.py selftest     pass rate, CI, pass@k, pass^k from trial JSONL
 ```
 
 ## Develop
@@ -84,6 +121,7 @@ sh plugins/ezstacks/tests/inject.test.sh               # hook levels and subagen
 sh plugins/ezstacks/tests/rules.test.sh                # the two rule lists agree
 sh plugins/ezstacks/tests/report.test.sh               # the report template renders to PDF
 python3 plugins/ezstacks/skills/ez-secure/check.py selftest
+python3 plugins/ezstacks/skills/ez-eval/stats.py selftest
 claude plugin validate plugins/ezstacks
 ```
 

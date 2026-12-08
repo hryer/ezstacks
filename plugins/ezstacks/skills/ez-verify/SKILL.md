@@ -19,6 +19,7 @@ Prove it where the user will meet it:
 | Library function | A short script that calls the public API the way a caller would |
 | Bug fix | The original repro: failing before, passing after, same input |
 | Perf | Before and after numbers, same input, ≥3 runs, with the limiter named |
+| LLM / prompt / agent | One run proves nothing. Run k trials on a small task set and report pass^k: use `ezstacks:ez-eval` |
 | Config / infra | Apply to a scratch environment or run the dry-run/plan; show the diff |
 
 If the surface can't be reached here (no credentials, no device), say exactly which step is unverified and what would verify it. Don't swap in a proxy silently.
